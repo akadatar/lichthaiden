@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lịch Thái Đen</string>
+    <string name="widget_desc">Giờ, ngày tháng, âm lịch và lịch Thái Đen trên nền trong suốt</string>
+</resources>
