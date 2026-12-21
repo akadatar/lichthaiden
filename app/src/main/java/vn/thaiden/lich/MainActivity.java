@@ -49,6 +49,10 @@ public class MainActivity extends Activity {
     private static final int LINE = 0xFF2A3264;
     private static final int CHIP = 0xFF1B2145;
     private static final int CLEAR = 0x00000000;
+    /** Màu chữ lịch Thái: vàng hổ phách, nổi rõ trên nền chàm. */
+    private static final int THAI = 0xFFFFD54F;
+    /** Mọi chữ trong ứng dụng lớn hơn cỡ gốc 2sp (riêng các ô Mự nhỏ giữ nguyên để đủ chỗ cho 5 ô một hàng). */
+    private static final float TEXT_UP = 2f;
 
     private static final int REQ_NOTIFY = 1;
 
@@ -147,7 +151,7 @@ public class MainActivity extends Activity {
 
         // Lịch Thái
         LinearLayout thaiSec = section("LỊCH THÁI ĐEN HÔM NAY");
-        thaiMain = tv("", 34, ACCENT, true);
+        thaiMain = tv("", 34, THAI, true);
         thaiSec.addView(thaiMain);
         thaiSec.addView(tv("Chu kỳ 10 ngày liên tục. Mốc đối chiếu: 20/12/2026 là Mự Pấc.", 14, INK2, false),
                 lp(0, dp(4), 0, 0));
@@ -180,7 +184,7 @@ public class MainActivity extends Activity {
         nameEt.setSingleLine(true);
         nameEt.setTextColor(INK);
         nameEt.setHintTextColor(INK2);
-        nameEt.setTextSize(15);
+        nameEt.setTextSize(15 + TEXT_UP);
         nameEt.setBackground(rounded(CHIP, LINE, 10));
         nameEt.setPadding(dp(12), dp(8), dp(12), dp(8));
         row.addView(pickBtn);
@@ -306,9 +310,9 @@ public class MainActivity extends Activity {
                 chip.setGravity(Gravity.CENTER);
                 chip.setPadding(dp(2), dp(8), dp(2), dp(8));
                 chip.setBackground(rounded(isToday ? ACCENT : CHIP, isToday ? ACCENT : LINE, 8));
-                TextView name = tv("Mự " + LichCore.MU[j], 12, isToday ? ON_ACCENT : INK, true);
+                TextView name = tvFixed("Mự " + LichCore.MU[j], 12, isToday ? ON_ACCENT : INK, true);
                 name.setGravity(Gravity.CENTER);
-                TextView date = tv(LichCore.fmtShort(dt), 11, isToday ? ON_ACCENT : INK2, false);
+                TextView date = tvFixed(LichCore.fmtShort(dt), 11, isToday ? ON_ACCENT : INK2, false);
                 date.setGravity(Gravity.CENTER);
                 chip.addView(name);
                 chip.addView(date);
@@ -404,7 +408,7 @@ public class MainActivity extends Activity {
         del.setMinimumHeight(0);
         del.setMinWidth(0);
         del.setMinimumWidth(0);
-        del.setTextSize(13);
+        del.setTextSize(13 + TEXT_UP);
         del.setContentDescription("Xóa sự kiện " + e.name);
         del.setOnClickListener(v -> {
             EventStore.remove(this, e.id);
@@ -484,6 +488,11 @@ public class MainActivity extends Activity {
     }
 
     private TextView tv(String text, float sp, int color, boolean bold) {
+        return tvFixed(text, sp + TEXT_UP, color, bold);
+    }
+
+    /** Chữ đúng cỡ đã cho, không cộng thêm TEXT_UP. */
+    private TextView tvFixed(String text, float sp, int color, boolean bold) {
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(sp);
@@ -494,7 +503,7 @@ public class MainActivity extends Activity {
 
     private TextClock clock(float sp, int color, boolean bold) {
         TextClock t = new TextClock(this);
-        t.setTextSize(sp);
+        t.setTextSize(sp + TEXT_UP);
         t.setTextColor(color);
         t.setIncludeFontPadding(false);
         if (bold) t.setTypeface(t.getTypeface(), Typeface.BOLD);
@@ -522,7 +531,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
-        b.setTextSize(14);
+        b.setTextSize(14 + TEXT_UP);
         b.setTextColor(filled ? ON_ACCENT : INK);
         b.setBackground(rounded(filled ? ACCENT : CLEAR, filled ? ACCENT : LINE, 10));
         b.setPadding(dp(14), dp(8), dp(14), dp(8));

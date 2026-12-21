@@ -214,10 +214,10 @@ public final class LichCore {
         return null;
     }
 
-    /** Dòng âm lịch ngắn cho widget, ví dụ "Âm lịch 12/11 · Bính Ngọ". */
+    /** Dòng âm lịch ngắn cho widget, ví dụ "Âm lịch 12/11". Ngắn để chừa chỗ cho đồng hồ to. */
     public static String lunarWidget(LocalDate d) {
         int[] l = lunar(d);
-        return "Âm lịch " + l[0] + "/" + l[1] + (l[3] == 1 ? " nhuận" : "") + " · " + canChiYear(l[2]);
+        return "Âm lịch " + l[0] + "/" + l[1] + (l[3] == 1 ? " nhuận" : "");
     }
 
     public static String weekday(LocalDate d) {

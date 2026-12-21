@@ -85,7 +85,7 @@ public class LichWidget extends AppWidgetProvider {
         rv.setCharSequence(R.id.w_clock, "setFormat12Hour", pattern);
         rv.setString(R.id.w_clock, "setTimeZone", z.getId());
 
-        rv.setTextViewText(R.id.w_date, LichCore.weekday(d) + ", " + LichCore.fmt(d));
+        rv.setTextViewText(R.id.w_date, LichCore.weekday(d) + ", " + LichCore.fmtShort(d));
         rv.setTextViewText(R.id.w_lunar, LichCore.lunarWidget(d));
         rv.setTextViewText(R.id.w_thai, "Thái Đen: " + LichCore.muName(d));
 
